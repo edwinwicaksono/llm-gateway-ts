@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">AI Gateway architecture</title>
+  <desc id="d">Team apps call the gateway, which authenticates, checks the cache, and routes to local Ollama when personal data is detected or to Gemini otherwise. Redis stores cached answers; PostgreSQL stores teams and usage logs.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker>
+  </defs>
+  <rect width="1000" height="470" rx="14" fill="#f8fafc"/>
+  <rect x="215" y="40" width="765" height="400" rx="12" fill="none" stroke="#94a3b8" stroke-dasharray="6 5"/>
+  <rect x="725" y="25" width="265" height="150" fill="#f8fafc"/>
+  <path d="M725 40V175H980" fill="none" stroke="#94a3b8" stroke-dasharray="6 5"/>
+  <text x="232" y="64" font-size="14" fill="#475569">Private network</text>
+
+  <g stroke="#475569" stroke-width="2" fill="none">
+    <path d="M170 190H248" marker-end="url(#a)"/>
+    <path d="M680 160L748 118" marker-end="url(#a)"/>
+    <path d="M680 220L748 240" marker-end="url(#a)"/>
+    <path d="M370 280V338" marker-start="url(#a)" marker-end="url(#a)"/>
+    <path d="M570 280V338" marker-start="url(#a)" marker-end="url(#a)"/>
+  </g>
+
+  <rect x="20" y="150" width="150" height="80" rx="10" fill="#fff" stroke="#475569" stroke-width="2"/>
+  <text x="95" y="185" font-size="17" font-weight="600" text-anchor="middle" fill="#0f172a">Team apps</text>
+  <text x="95" y="208" font-size="13" text-anchor="middle" fill="#475569">X-API-Key</text>
+
+  <rect x="250" y="90" width="430" height="190" rx="10" fill="#e0e7ff" stroke="#4338ca" stroke-width="2"/>
+  <text x="465" y="120" font-size="18" font-weight="600" text-anchor="middle" fill="#312e81">AI Gateway (Express + TypeScript)</text>
+  <g fill="#fff" stroke="#4338ca">
+    <rect x="265" y="145" width="90" height="60" rx="8"/><rect x="368" y="145" width="90" height="60" rx="8"/>
+    <rect x="471" y="145" width="90" height="60" rx="8"/><rect x="574" y="145" width="90" height="60" rx="8"/>
+  </g>
+  <g font-size="15" text-anchor="middle" fill="#312e81">
+    <text x="310" y="180">1. Auth</text><text x="413" y="180">2. Cache</text><text x="516" y="180">3. Route</text><text x="619" y="180">4. Log</text>
+  </g>
+  <text x="465" y="245" font-size="14" text-anchor="middle" fill="#312e81">Rules: NIK, NPWP, Indonesian phone number</text>
+
+  <rect x="750" y="70" width="210" height="80" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+  <text x="855" y="105" font-size="17" font-weight="600" text-anchor="middle" fill="#7c2d12">Gemini (cloud)</text>
+  <text x="855" y="128" font-size="13" text-anchor="middle" fill="#7c2d12">no rule matched</text>
+
+  <rect x="750" y="205" width="210" height="80" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="855" y="240" font-size="17" font-weight="600" text-anchor="middle" fill="#14532d">Ollama (local)</text>
+  <text x="855" y="263" font-size="13" text-anchor="middle" fill="#14532d">rule matched or force_local</text>
+
+  <rect x="280" y="340" width="180" height="75" rx="10" fill="#fff" stroke="#475569" stroke-width="2"/>
+  <text x="370" y="373" font-size="17" font-weight="600" text-anchor="middle" fill="#0f172a">Redis</text>
+  <text x="370" y="396" font-size="13" text-anchor="middle" fill="#475569">answers, 10 min TTL</text>
+  <rect x="480" y="340" width="180" height="75" rx="10" fill="#fff" stroke="#475569" stroke-width="2"/>
+  <text x="570" y="373" font-size="17" font-weight="600" text-anchor="middle" fill="#0f172a">PostgreSQL</text>
+  <text x="570" y="396" font-size="13" text-anchor="middle" fill="#475569">teams, usage logs</text>
+</svg>
